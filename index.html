@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinematic Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    height:100vh;
+    overflow:hidden;
+    font-family:'Dancing Script', cursive;
+    background: radial-gradient(circle,#fff0f3,#ffc2d1);
+}
+
+/* LANDING */
+.landing {
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:2;
+    transition:1s;
+}
+
+.landing img {
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+}
+
+.btn-masuk {
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* MAIN */
+.main {
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:1s;
+}
+
+/* BOX NAMA */
+.nama-box {
+    background: rgba(255,255,255,0.85);
+    padding:20px 40px;
+    border-radius:25px;
+    backdrop-filter: blur(10px);
+    box-shadow:0 10px 30px rgba(255,77,109,0.2);
+    margin-bottom:30px;
+    z-index:2;
+}
+
+.nama-container {
+    font-size:2.5rem;
+    color:#c9184a;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+}
+
+/* TEKS */
+.scroll-container {
+    position:relative;
+    height:220px;
+    overflow:hidden;
+}
+
+.teks {
+    max-width:700px;
+    text-align:center;
+    color:#590d22;
+    font-family:'Playfair Display', serif;
+    line-height:2;
+    animation:scrollUp 25s linear infinite;
+}
+
+.teks p {
+    margin-bottom:25px;
+}
+
+@keyframes scrollUp {
+    0% { transform:translateY(100%); }
+    100% { transform:translateY(-100%); }
+}
+
+/* LOVE */
+.love {
+    position:absolute;
+    bottom:-120px;
+    animation:floatUp ease-in-out forwards;
+    pointer-events:none;
+}
+
+.love img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    clip-path: polygon(
+        50% 15%,61% 5%,75% 5%,85% 15%,
+        85% 30%,75% 45%,50% 70%,
+        25% 45%,15% 30%,15% 15%,25% 5%,39% 5%
+    );
+}
+
+@keyframes floatUp {
+    0% { transform:translateY(0); opacity:0; }
+    10% { opacity:1; }
+    50% { transform:translateY(-50vh); opacity:0.4; }
+    100% { transform:translateY(-110vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING -->
+<div class="landing" id="landing">
+    <img src="gambar.jpeg">
+    <button class="btn-masuk" onclick="masuk()">Pencet ya bubuyy ❤️</button>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+    <div class="nama-box">
+        <div class="nama-container">bubuyy bacaa yaa</div>
+    </div>
+
+    <div class="scroll-container">
+        <div class="teks">
+            <p>Di dunia yang riuh dan sering kali asing,<br>
+            aku selalu tahu ke mana harus pulang.<br>
+            Bukan ke bangunan dengan empat dinding,<br>
+            tapi ke dalam pelukmu yang tenang.</p>
+
+            <p>Kau adalah jeda di antara lelahku,<br>
+            aksara yang menyusun bahagia di dadaku.<br>
+            Terima kasih telah menjadi alasan,<br>
+            mengapa hari esok selalu layak diperjuangkan.</p>
+
+            <p><b>Untukk bubuyy,</b><br>
+            I want you to know that I really love you, I'm happy when I'm near you, 
+            I want to always be with you. I beg you, don't ever get tired of this relationship, 
+            I want us to always be together in any situation, once again I really, really love you 🤍</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- MUSIK -->
+<audio id="musik" loop>
+    <source src="musik.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+
+function masuk(){
+    let musik=document.getElementById("musik");
+    musik.volume=0;
+    musik.play();
+
+    let v=0;
+    let fade=setInterval(()=>{
+        if(v<1){ v+=0.05; musik.volume=v; }
+        else clearInterval(fade);
+    },200);
+
+    document.getElementById("landing").style.opacity="0";
+
+    setTimeout(()=>{
+        document.getElementById("landing").style.display="none";
+        document.getElementById("main").style.opacity="1";
+    },800);
+}
+
+function mulaiLove(){
+    const gambar=[
+        "gambar1.jpeg","gambar2.jpeg","gambar3.jpeg",
+        "gambar4.jpeg","gambar5.jpeg","gambar6.jpeg",
+        "gambar7.jpeg","gambar8.jpeg"
+    ];
+
+    setInterval(()=>{
+        let love=document.createElement("div");
+        love.className="love";
+
+        let img=document.createElement("img");
+        img.src=gambar[Math.floor(Math.random()*gambar.length)];
+
+        love.appendChild(img);
+
+        love.style.left=Math.random()*100+"vw";
+
+        let size=130+Math.random()*50;
+        love.style.width=size+"px";
+        love.style.height=size+"px";
+
+        love.style.animationDuration=(5+Math.random()*3)+"s";
+
+        document.body.appendChild(love);
+
+    },300);
+}
+
+window.onload=mulaiLove;
+
+</script>
+
+</body>
+</html>
